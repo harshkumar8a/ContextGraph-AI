@@ -46,5 +46,5 @@ CHROMA_COLLECTION_NAME = config["paths"]["chroma_collection_name"]
 EMBED_BATCH_SIZE = 32
 DB_BATCH_SIZE = 64
 
-DOCUMENT_DIR = Path("./documents")
+DOCUMENT_DIR = Path("./data")
 TRACK_FILE = Path("processed_files.json")
