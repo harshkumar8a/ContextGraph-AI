@@ -9,14 +9,17 @@ from backend.prompts.rag_prompt import (
 from backend.constants.constant import *
 from dotenv import load_dotenv
 import os
+from langchain_groq import ChatGroq
+
+llm = os.getenv("Groq_API_KEY")
+
 load_dotenv()
 
 
 # LLM
-llm = ChatOllama(
-    model=LLM_MODEL,
-    base_url=BASE_URL,
-    temperature=0,
+llm = ChatGroq(
+    model=llm,
+    temperature=0
 )
 
 
