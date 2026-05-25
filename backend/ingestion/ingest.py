@@ -70,9 +70,7 @@ def embed_and_store(chunks):
 
     print(f"🧠 Total chunks: {len(chunks)}")
 
-    # =========================
     # REMOVE EMPTY CHUNKS
-    # =========================
     texts = []
     metadatas = []
     filtered_chunks = []
@@ -91,9 +89,7 @@ def embed_and_store(chunks):
 
     chunks = filtered_chunks
 
-    # =========================
     # GENERATE UNIQUE IDS
-    # =========================
     ids = []
 
     for idx, chunk in enumerate(chunks):
@@ -111,9 +107,7 @@ def embed_and_store(chunks):
 
         ids.append(chunk_id)
 
-    # =========================
     # CHECK EXISTING IDS
-    # =========================
     try:
         existing_ids = set(vectorstore.get(include=[])["ids"])
     except:
@@ -137,9 +131,7 @@ def embed_and_store(chunks):
 
     print(f"⚡ New chunks to embed: {len(texts)}")
 
-    # =========================
     # CREATE EMBEDDINGS
-    # =========================
     all_embeddings = []
 
     pbar = tqdm(
@@ -160,9 +152,7 @@ def embed_and_store(chunks):
 
     pbar.close()
 
-    # =========================
     # STORE IN CHROMA
-    # =========================
     print("💾 Storing embeddings...")
 
     for i in tqdm(
