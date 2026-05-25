@@ -8,18 +8,14 @@ from utils.util import *
 import os
 
 load_dotenv()
-# =========================
 # EMBEDDING MODEL
-# =========================
 EMBEDDINGS = OllamaEmbeddings(
     model=EMBED_MODEL,
     base_url=BASE_URL,
 )
 
 
-# =========================
 # VECTOR STORE
-# =========================
 VECTORSTORE = Chroma(
     persist_directory=CHROMA_PERSIST_DIR,
     embedding_function=EMBEDDINGS,
@@ -27,17 +23,13 @@ VECTORSTORE = Chroma(
 )
 
 
-# =========================
 # RERANKER
-# =========================
 _cross_encoder = CrossEncoder(
     "cross-encoder/ms-marco-MiniLM-L-6-v2"
 )
 
 
-# =========================
 # RETRIEVAL FUNCTION
-# =========================
 def retrieve_and_rerank(
     query: str,
     k: int = 10,
@@ -52,9 +44,7 @@ def retrieve_and_rerank(
         f"{VECTORSTORE._collection.count()}"
     )
 
-    # -----------------------------------
     # Stage 1: MMR Retrieval
-    # -----------------------------------
     candidates = VECTORSTORE.max_marginal_relevance_search(
         query,
         k=k,
@@ -66,9 +56,7 @@ def retrieve_and_rerank(
     if not candidates:
         return []
 
-    # -----------------------------------
     # Stage 2: Cross-Encoder Reranking
-    # -----------------------------------
     pairs = [
         (query, doc.page_content)
         for doc in candidates
@@ -82,9 +70,7 @@ def retrieve_and_rerank(
         reverse=True,
     )
 
-    # -----------------------------------
     # Threshold Filtering
-    # -----------------------------------
     filtered_docs = []
 
     for doc, score in ranked:
