@@ -1,0 +1,42 @@
+[
+  {
+    "question": "What is an algorithm?",
+    "context": "Informally, an algorithm is any well-defined computational procedure that takes some value, or set of values, as input and produces some value, or set of values, as output. An algorithm is thus a sequence of computational steps that transform the input into the output."
+  },
+  {
+    "question": "What is a data structure?",
+    "context": "A data structure is a way to store and organize data in order to facilitate access and modifications. No single data structure works well for all purposes, and so it is important to know the strengths and limitations of several of them."
+  },
+  {
+    "question": "What is the defining characteristic of NP-complete problems?",
+    "context": "NP-complete problems are a set of problems for which no efficient algorithm has ever been found, but nobody has ever proven that an efficient algorithm for one cannot exist. They have the remarkable property that if an efficient algorithm exists for any one of them, then efficient algorithms exist for all of them."
+  },
+  {
+    "question": "How does the insertion sort algorithm operate?",
+    "context": "Insertion sort works the way many people sort a hand of playing cards. We start with an empty left hand and the cards face down on the table, then remove one card at a time from the table and insert it into the correct position in the left hand by comparing it with each of the cards already in the hand, from right to left."
+  },
+  {
+    "question": "What three properties must be shown to prove an algorithm's correctness using a loop invariant?",
+    "context": "We must show three things about a loop invariant: Initialization (it is true prior to the first iteration of the loop), Maintenance (if it is true before an iteration of the loop, it remains true before the next iteration), and Termination (when the loop terminates, the invariant gives us a useful property that helps show that the algorithm is correct)."
+  },
+  {
+    "question": "What is the RAM model of computation?",
+    "context": "The random-access machine (RAM) model is an implementation technology model where instructions are executed one after another, with no concurrent operations. It contains instructions commonly found in real computers, such as arithmetic, data movement, and control, with each instruction taking a constant amount of time."
+  },
+  {
+    "question": "What are the three steps of the divide-and-conquer paradigm?",
+    "context": "The divide-and-conquer paradigm involves three steps at each level of the recursion: Divide the problem into a number of subproblems that are smaller instances of the same problem, Conquer the subproblems by solving them recursively, and Combine the solutions to the subproblems into the solution for the original problem."
+  },
+  {
+    "question": "What does O-notation signify in algorithm analysis?",
+    "context": "O-notation provides an asymptotic upper bound on a function. We use O-notation to give an upper bound on a function, to within a constant factor, which provides a bound on the worst-case running time of an algorithm on every input."
+  },
+  {
+    "question": "How do the worst-case running times of merge sort and insertion sort compare for large inputs?",
+    "context": "Because the logarithm function grows more slowly than any linear function, for large enough inputs, merge sort, with its Θ(n lg n) running time, outperforms insertion sort, whose running time is Θ(n^2), in the worst case."
+  },
+  {
+    "question": "What is a recurrence equation?",
+    "context": "A recurrence is an equation or inequality that describes a function in terms of its value on smaller inputs. Recurrences go hand in hand with the divide-and-conquer paradigm because they give us a natural way to characterize the running times of divide-and-conquer algorithms."
+  }
+]
